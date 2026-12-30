@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Travel Together{% endblock %}</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><nav><a class="brand" href="/">Travel Together</a><div>
+{% if user.is_authenticated %}<a href="/groups/">Explore</a><a href="{% url 'create_group' %}">Create group</a><span>{{ user.username }}</span>
+<form class="inline" method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="linkbtn">Log out</button></form>
+{% else %}<a href="{% url 'login' %}">Log in</a><a href="{% url 'register' %}">Register</a>{% endif %}
+</div></nav><main>{% for message in messages %}<p class="notice">{{ message }}</p>{% endfor %}{% block content %}{% endblock %}</main>
+<footer>Travel Together · Find your people, discover new places.</footer></body></html>

@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><p class="eyebrow">TRAVEL IS BETTER TOGETHER</p><h1>Find your next adventure buddy.</h1><p>Discover travel and trekking groups, meet fellow explorers and plan your next journey together.</p>
+{% if user.is_authenticated %}<a class="btn" href="/groups/">Explore groups</a>{% else %}<a class="btn" href="{% url 'register' %}">Get started</a>{% endif %}</section>
+<h2>Public groups</h2><div class="cards">{% for g in groups %}<article class="card"><p class="eyebrow">{{ g.category }}</p><h3>{{ g.name }}</h3><p>📍 {{ g.destination }}</p><p>{{ g.description|truncatewords:20 }}</p><a href="{% url 'group_detail' g.pk %}">View group →</a></article>{% empty %}<p>No groups yet. Be the first to create one.</p>{% endfor %}</div>{% endblock %}
